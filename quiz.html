@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARCANA TYPE — 診断中...</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/quiz.css">
+</head>
+
+<body>
+    <div id="particles-container"></div>
+
+    <!-- Top Navigation -->
+    <nav class="quiz-nav-bar">
+        <div class="quiz-logo">ARCANA TYPE</div>
+        <div id="nav-phase-label">CORE — 内面診断</div>
+        <div class="progress-count"><span id="q-num">1</span> / 56</div>
+    </nav>
+
+    <div class="quiz-wrapper">
+        <!-- Progress Header -->
+        <div class="progress-container">
+            <div class="progress-info">
+                <div class="progress-phase-text" id="progress-phase">PHASE 1 — CORE</div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+            </div>
+
+            <!-- Phase Step Indicators -->
+            <div class="phase-dots">
+                <div class="phase-dot" id="dot-0">
+                    <div class="phase-dot-circle">🌱</div>
+                    <div class="phase-dot-label">CORE</div>
+                </div>
+                <div class="phase-dot" id="dot-1">
+                    <div class="phase-dot-circle">💼</div>
+                    <div class="phase-dot-label">WORK</div>
+                </div>
+                <div class="phase-dot" id="dot-2">
+                    <div class="phase-dot-circle">💘</div>
+                    <div class="phase-dot-label">LOVE</div>
+                </div>
+                <div class="phase-dot" id="dot-3">
+                    <div class="phase-dot-circle">🌑</div>
+                    <div class="phase-dot-label">SHADOW</div>
+                </div>
+                <div class="phase-dot night" id="dot-4">
+                    <div class="phase-dot-circle">🌙</div>
+                    <div class="phase-dot-label">NIGHT</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Question Area -->
+        <main id="quiz-main">
+            <!-- Questions will be injected here by quiz.js -->
+        </main>
+    </div>
+
+    <!-- Phase Transition Splash -->
+    <div id="phase-splash" class="phase-splash">
+        <div class="splash-icon" id="splash-icon">🌱</div>
+        <h2 class="splash-title" id="splash-title">CORE</h2>
+        <p class="splash-sub" id="splash-sub">あなたの素の気質・内面を分析します</p>
+    </div>
+
+    <!-- Result Generation Loading -->
+    <div id="result-loading" class="result-loading">
+        <div class="loading-orb">🔮</div>
+        <h2 class="loading-title">アルカナ召喚中...</h2>
+        <p id="loading-text">あなたの魂の形を読み取っています</p>
+        <div class="loading-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/particles.js"></script>
+    <script src="js/scoring.js"></script>
+    <script src="js/quiz.js"></script>
+</body>
+
+</html>

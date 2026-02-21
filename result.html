@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARCANA TYPE — 診断結果</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/result.css">
+</head>
+
+<body>
+  <div id="particles-container"></div>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-logo">
+      <span class="nav-logo-text">ARCANA TYPE</span>
+    </div>
+    <a href="index.html" class="nav-btn">トップに戻る</a>
+  </nav>
+
+  <main class="result-page">
+    <section class="result-hero">
+      <div class="result-hero-tag">✨ YOUR ARCANA CHARACTER ✨</div>
+      <h1 id="result-char-name" class="result-char-name">ライオン</h1>
+      <p id="result-char-en" class="result-char-en">LION THE KING</p>
+      <div id="result-archetype" class="result-archetype">王道・リーダー系</div>
+
+      <!-- Character Card -->
+      <div class="result-char-card" id="char-card">
+        <div class="char-ring"></div>
+        <div class="char-ring-inner"></div>
+        <div class="acc-effect"></div>
+        <div class="character-svg-wrap" id="char-svg-wrap">
+          <!-- SVG injected by character.js -->
+        </div>
+        <div class="acc-head" id="head-acc">👑</div>
+        <div class="acc-hand" id="love-acc">🗡️</div>
+      </div>
+
+      <p id="result-tagline" class="result-tagline">
+        「王者は孤独ではない。全員が自分を向いているだけだ。」
+      </p>
+
+      <!-- Layer Badges -->
+      <div class="layer-badges" id="layer-badges">
+        <!-- Injected by scripts -->
+      </div>
+    </section>
+
+    <!-- Share -->
+    <section class="share-section">
+      <div class="share-title">RESULT SHARE</div>
+      <div class="share-buttons">
+        <button class="share-btn share-btn-x" onclick="shareX()">𝕏 でポストする</button>
+        <button class="share-btn share-btn-copy" onclick="copyLink()">結果URLをコピー</button>
+      </div>
+    </section>
+
+    <!-- Result Tabs -->
+    <div class="result-tabs-wrap">
+      <div class="result-tabs">
+        <button class="tab-btn active-tab" data-tab="core">🌱 CORE</button>
+        <button class="tab-btn" data-tab="work">💼 WORK</button>
+        <button class="tab-btn" data-tab="love">💘 LOVE</button>
+        <button class="tab-btn" data-tab="shadow">🌑 SHADOW</button>
+        <button class="tab-btn" data-tab="night">🌙 NIGHT</button>
+      </div>
+
+      <!-- Tab Panels -->
+      <div id="core" class="tab-panel active-panel">
+        <div class="result-section-card" style="--card-accent: var(--gradient-core)">
+          <div class="section-card-header">
+            <span class="section-card-icon">🌱</span>
+            <div>
+              <h3 class="section-card-title">CORE — 本来の気質</h3>
+              <p class="section-card-sub">あなたが無意識に持っている、変えられない魂の基盤</p>
+            </div>
+          </div>
+          <p id="desc-core" class="section-card-body"></p>
+        </div>
+      </div>
+
+      <div id="work" class="tab-panel">
+        <div class="result-section-card" style="--card-accent: var(--gradient-work)">
+          <div class="section-card-header">
+            <span class="section-card-icon">💼</span>
+            <div>
+              <h3 class="section-card-title">WORK — 社会との関わり</h3>
+              <p class="section-card-sub">仕事や集団の中で発揮される、あなたの武器とスタイル</p>
+            </div>
+          </div>
+          <p id="desc-work" class="section-card-body"></p>
+        </div>
+      </div>
+
+      <div id="love" class="tab-panel">
+        <div class="result-section-card" style="--card-accent: var(--gradient-love)">
+          <div class="section-card-header">
+            <span class="section-card-icon">💘</span>
+            <div>
+              <h3 class="section-card-title">LOVE — 愛の形</h3>
+              <p class="section-card-sub">大切な人と向き合った時にだけ現れる、愛着のパターン</p>
+            </div>
+          </div>
+          <p id="desc-love" class="section-card-body"></p>
+        </div>
+      </div>
+
+      <div id="shadow" class="tab-panel">
+        <div class="result-section-card" style="--card-accent: var(--gradient-shadow)">
+          <div class="section-card-header">
+            <span class="section-card-icon">🌑</span>
+            <div>
+              <h3 class="section-card-title">SHADOW — 隠れた本音</h3>
+              <p class="section-card-sub">自分でも気づかない、あるいは見たくない「影の自分」</p>
+            </div>
+          </div>
+          <p id="desc-shadow" class="section-card-body"></p>
+        </div>
+      </div>
+
+      <div id="night" class="tab-panel">
+        <!-- Night Header -->
+        <div class="night-panel-header">
+          <div class="night-lock-icon">🔞</div>
+          <h2 class="night-panel-title">NIGHT — 深淵の素顔</h2>
+          <p class="night-panel-sub">親密な空間でのみ見せる、あなたの本能と情欲の形</p>
+        </div>
+        <div class="result-section-card" style="--card-accent: var(--gradient-night)">
+          <p id="desc-night" class="section-card-body"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Premium / Ad Sections -->
+    <section class="premium-section">
+      <h3 class="premium-title">🔒 MORE ANALYSIS</h3>
+      <div class="premium-cards">
+        <div class="premium-card" onclick="showAd('compat')">
+          <div class="premium-card-icon">💘</div>
+          <p class="premium-card-title">相性の良い相手</p>
+          <p class="premium-card-desc">あなたを最も理解し、支えてくれる「宿命のキャラ」は？</p>
+          <span class="premium-card-cta">無料で見る</span>
+        </div>
+        <div class="premium-card" onclick="showAd('detail')">
+          <div class="premium-card-icon">🧬</div>
+          <p class="premium-card-title">深層パラメータ分析</p>
+          <p class="premium-card-desc">16次元にわたる詳細なスコアチャートを公開します。</p>
+          <span class="premium-card-cta">無料で見る</span>
+        </div>
+        <div class="premium-card" onclick="showAd('image')">
+          <div class="premium-card-icon">🎨</div>
+          <p class="premium-card-title">AI限定イラスト生成</p>
+          <p class="premium-card-desc">あなたの診断結果からAIが高解像度のキャラ絵を生成。</p>
+          <span class="premium-card-cta">生成する</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="retry-section">
+      <a href="quiz.html" class="retry-btn">もう一度診断する</a>
+    </div>
+  </main>
+
+  <!-- Ad Modal -->
+  <div id="ad-modal" class="ad-modal-overlay">
+    <div class="ad-modal-box">
+      <div class="ad-header">
+        <span class="ad-label">ADVERTISEMENT</span>
+        <span id="ad-timer" class="ad-countdown">30</span>
+      </div>
+      <div class="ad-progress-bar">
+        <div id="ad-progress-fill" class="ad-progress-fill"></div>
+      </div>
+      <div class="ad-content">
+        <span class="ad-emoji">💎</span>
+        <h2 class="ad-title">プレミアムコンテンツ準備中</h2>
+        <p class="ad-desc">このまま30秒お待ちいただくと、<br>続きの分析結果が表示されます...</p>
+        <div class="ad-fake-btn">読み込み中...</div>
+      </div>
+      <div class="ad-footer">
+        <button id="ad-skip-btn" class="ad-skip-btn" onclick="skipAd()">スキップまであと <span
+            id="ad-skip-timer">5</span>秒</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/particles.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/character.js"></script>
+  <script>
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active-tab'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active-panel'));
+        btn.classList.add('active-tab');
+        document.getElementById(target).classList.add('active-panel');
+      });
+    });
+
+    // Mock Ad System
+    let currentAdTarget = '';
+    function showAd(target) {
+      currentAdTarget = target;
+      const modal = document.getElementById('ad-modal');
+      const timer = document.getElementById('ad-timer');
+      const skipTimer = document.getElementById('ad-skip-timer');
+      const skipBtn = document.getElementById('ad-skip-btn');
+      const fill = document.getElementById('ad-progress-fill');
+
+      modal.classList.add('visible');
+      let count = 30;
+      let skipCount = 5;
+
+      fill.style.transition = 'none';
+      fill.style.width = '0%';
+      setTimeout(() => {
+        fill.style.transition = 'width 30s linear';
+        fill.style.width = '100%';
+      }, 50);
+
+      const interval = setInterval(() => {
+        count--;
+        timer.textContent = count;
+        if (skipCount > 0) {
+          skipCount--;
+          skipTimer.textContent = skipCount;
+          if (skipCount === 0) {
+            skipBtn.classList.add('enabled');
+            skipBtn.innerHTML = '広告をスキップ ➔';
+          }
+        }
+        if (count <= 0) {
+          clearInterval(interval);
+          finishAd();
+        }
+      }, 1000);
+      window._adInterval = interval;
+    }
+
+    function skipAd() {
+      clearInterval(window._adInterval);
+      finishAd();
+    }
+
+    function finishAd() {
+      document.getElementById('ad-modal').classList.remove('visible');
+      alert('【プレミアム公開】' + currentAdTarget + 'の内容が公開されました！（プレビュー版のためモックアップです）');
+    }
+
+    // Results Initialization
+    window.onload = () => {
+      const resultData = JSON.parse(sessionStorage.getItem('arcana_result'));
+      if (resultData) {
+        renderResult(resultData);
+      } else {
+        window.location.href = 'index.html';
+      }
+    };
+
+    function renderResult(data) {
+      const { character, headAcc, loveAcc, shadowEff, scores } = data;
+      document.getElementById('result-char-name').textContent = character.nameJP;
+      document.getElementById('result-char-en').textContent = character.nameEN;
+      document.getElementById('result-archetype').textContent = character.archetype;
+      document.getElementById('result-tagline').textContent = character.tagline;
+      document.getElementById('head-acc').textContent = headAcc.emoji;
+      document.getElementById('love-acc').textContent = loveAcc.emoji;
+
+      // Inject character SVG
+      renderCharacter('char-card', data);
+
+      // Long-form descriptions
+      document.getElementById('desc-core').innerHTML = character.longDesc.core;
+      document.getElementById('desc-work').innerHTML = character.longDesc.work;
+      document.getElementById('desc-love').innerHTML = character.longDesc.love;
+      document.getElementById('desc-shadow').innerHTML = character.longDesc.shadow;
+      document.getElementById('desc-night').innerHTML = character.longDesc.night;
+    }
+
+    function shareX() {
+      const text = encodeURIComponent("私の性格アルカナは【" + document.getElementById('result-char-name').textContent + "】でした！\n4文字の枠には収まらない、私の本当のカタチ。\n");
+      window.open(`https://twitter.com/intent/tweet?text=${text}&url=${encodeURIComponent(location.href)}&hashtags=ARCANATYPE,性格診断`, '_blank');
+    }
+
+    function copyLink() {
+      navigator.clipboard.writeText(location.href);
+      alert('結果URLをコピーしました！');
+    }
+  </script>
+</body>
+
+</html>

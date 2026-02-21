@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARCANA TYPE — 4文字の枠には収まらない、私の本当のカタチ。</title>
+  <meta name="description" content="MBTIを超えた次世代レイヤード診断。56問・5フェーズで「夜の顔」まで解析。あなただけのポップキャラが生まれる。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    /* ====== HERO ====== */
+    .landing-hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 1.5rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-sparkles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      font-size: 1.2rem;
+      animation: twinkle var(--dur, 3s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 1.2rem;
+      background: rgba(255, 107, 157, 0.12);
+      border: 1px solid rgba(255, 107, 157, 0.35);
+      border-radius: var(--radius-full);
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--pink);
+      letter-spacing: 0.12em;
+      margin-bottom: 1.8rem;
+      animation: bounceIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+    }
+
+    .hero-title {
+      font-size: clamp(3.5rem, 12vw, 8rem);
+      font-weight: 900;
+      line-height: 1;
+      background: var(--gradient-hero);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.3rem;
+      animation: fadeUp 0.8s ease 0.4s both;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub-title {
+      font-size: clamp(0.7rem, 2.5vw, 1rem);
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.4em;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.8s ease 0.55s both;
+    }
+
+    .hero-catch {
+      font-size: clamp(1rem, 3vw, 1.35rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 0.8rem;
+      animation: fadeUp 0.8s ease 0.65s both;
+    }
+
+    .hero-description {
+      max-width: 520px;
+      font-size: 0.95rem;
+      line-height: 2;
+      color: var(--text-secondary);
+      margin-bottom: 2.8rem;
+      animation: fadeUp 0.8s ease 0.75s both;
+    }
+
+    .hero-description strong {
+      color: var(--pink);
+      font-weight: 800;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1.2rem 3rem;
+      background: var(--gradient-btn);
+      border: none;
+      border-radius: var(--radius-full);
+      font-family: var(--font-jp);
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: #fff;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 8px 30px rgba(255, 107, 157, 0.55);
+      transition: all 0.3s ease;
+      animation: bounceIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.9s both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 14px 40px rgba(255, 107, 157, 0.7);
+    }
+
+    .hero-cta:hover::before {
+      opacity: 1;
+    }
+
+    .cta-arrow {
+      font-size: 1.3rem;
+      transition: transform 0.3s;
+    }
+
+    .hero-cta:hover .cta-arrow {
+      transform: translateX(5px);
+    }
+
+    .hero-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 1rem;
+      animation: fadeUp 0.8s ease 1.1s both;
+    }
+
+    /* Stats */
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 3rem;
+      animation: fadeUp 0.8s ease 1.2s both;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 900;
+      background: var(--gradient-hero);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* Mini character cards */
+    .hero-chars {
+      display: flex;
+      gap: 0.9rem;
+      margin-top: 2.5rem;
+      overflow-x: auto;
+      padding: 0.5rem 1rem;
+      scrollbar-width: none;
+      animation: fadeUp 0.8s ease 1.4s both;
+    }
+
+    .hero-chars::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mini-char-card {
+      min-width: 80px;
+      width: 80px;
+      height: 110px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      font-size: 2.2rem;
+      cursor: default;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      backdrop-filter: blur(10px);
+    }
+
+    .mini-char-card:hover {
+      transform: translateY(-10px) scale(1.1);
+      border-color: var(--pink);
+      box-shadow: 0 12px 30px rgba(255, 107, 157, 0.25);
+    }
+
+    .mini-char-name {
+      font-size: 0.45rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 0 4px;
+    }
+
+    /* ====== PHASE SECTION ====== */
+    .phases-section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--pink);
+      letter-spacing: 0.2em;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      font-weight: 900;
+      color: var(--text-primary);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .phases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+    }
+
+    .phase-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 1.8rem 1.2rem;
+      text-align: center;
+      backdrop-filter: blur(20px);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .phase-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--phase-color);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .phase-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--phase-color);
+    }
+
+    .phase-card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .phase-card-name {
+      font-size: 0.75rem;
+      font-weight: 900;
+      letter-spacing: 0.15em;
+      margin-bottom: 0.4rem;
+    }
+
+    .phase-card-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Night phase card special */
+    .phase-card.night-card {
+      background: linear-gradient(145deg, rgba(106, 13, 173, 0.15), rgba(20, 10, 36, 0.8));
+      border-color: rgba(192, 132, 252, 0.2);
+    }
+
+    .phase-card.night-card:hover {
+      border-color: var(--lavender);
+      box-shadow: 0 16px 40px rgba(106, 13, 173, 0.3);
+    }
+
+    .night-badge {
+      display: inline-block;
+      font-size: 0.6rem;
+      font-weight: 800;
+      padding: 0.15rem 0.6rem;
+      background: rgba(192, 132, 252, 0.2);
+      color: var(--lavender);
+      border-radius: var(--radius-full);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.15em;
+    }
+
+    /* ====== CHARACTER PREVIEW ====== */
+    .chars-section {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 5rem;
+    }
+
+    .chars-groups {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .char-group-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      backdrop-filter: blur(10px);
+      transition: var(--transition);
+    }
+
+    .char-group-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 107, 157, 0.3);
+    }
+
+    .char-group-title {
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: var(--pink);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.8rem;
+    }
+
+    .char-group-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .char-chip {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.7rem;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-full);
+      color: var(--text-secondary);
+    }
+
+    /* ====== FINAL CTA ====== */
+    .final-cta {
+      text-align: center;
+      padding: 2rem 1.5rem 6rem;
+    }
+
+    .final-cta-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero-stats {
+        gap: 1.2rem;
+      }
+
+      .hero-chars {
+        display: none;
+      }
+
+      .phases-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .chars-groups {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="particles-container"></div>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="nav-logo">
+      <span class="nav-logo-text">ARCANA TYPE</span>
+    </div>
+    <a href="quiz.html" class="nav-btn">✨ 診断スタート</a>
+  </nav>
+
+  <!-- Hero -->
+  <section class="landing-hero">
+    <div class="hero-sparkles">
+      <span class="sparkle" style="top:10%;left:8%;--dur:2.5s;--delay:0s">✨</span>
+      <span class="sparkle" style="top:20%;right:10%;--dur:3.5s;--delay:0.5s">💫</span>
+      <span class="sparkle" style="top:70%;left:5%;--dur:2.8s;--delay:1s">⭐</span>
+      <span class="sparkle" style="top:80%;right:8%;--dur:3.2s;--delay:0.3s">🌟</span>
+      <span class="sparkle" style="top:40%;left:2%;--dur:4s;--delay:1.5s">✨</span>
+      <span class="sparkle" style="top:55%;right:3%;--dur:2.2s;--delay:0.8s">💫</span>
+    </div>
+
+    <div class="hero-badge">🌙 NEW — 夜の診断フェーズ追加</div>
+
+    <h1 class="hero-title">ARCANA<br>TYPE</h1>
+    <div class="hero-sub-title">LAYERED PERSONA DIAGNOSIS</div>
+
+    <p class="hero-catch">「4文字の枠には収まらない、私の本当のカタチ。」</p>
+    <p class="hero-description">
+      MBTIじゃ物足りなくなった、あなたへ。<br>
+      <strong>5つの層（レイヤー）</strong>を重ねて、<strong>20タイプ</strong>の中から<br>
+      あなただけのポップキャラが爆誕する診断。<br>
+      素の気質・仕事・恋愛・影・<strong>夜の顔</strong>まで全部分析。
+    </p>
+
+    <a href="quiz.html" class="hero-cta">
+      今すぐ診断する！
+      <span class="cta-arrow">→</span>
+    </a>
+    <p class="hero-note">所要時間：約8〜12分 / 56問 / 完全無料</p>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">56</div>
+        <div class="stat-label">診断問題数</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">5</div>
+        <div class="stat-label">分析フェーズ</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">20</div>
+        <div class="stat-label">キャラクター数</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">∞</div>
+        <div class="stat-label">組み合わせ数</div>
+      </div>
+    </div>
+
+    <div class="hero-chars">
+      <div class="mini-char-card">🦁<div class="mini-char-name">ライオン</div>
+      </div>
+      <div class="mini-char-card">🐘<div class="mini-char-name">ゾウ</div>
+      </div>
+      <div class="mini-char-card">🐺<div class="mini-char-name">オオカミ</div>
+      </div>
+      <div class="mini-char-card">🐯<div class="mini-char-name">トラ</div>
+      </div>
+      <div class="mini-char-card">🐰<div class="mini-char-name">ウサギ</div>
+      </div>
+      <div class="mini-char-card">🦊<div class="mini-char-name">キツネ</div>
+      </div>
+      <div class="mini-char-card">🐱<div class="mini-char-name">ネコ</div>
+      </div>
+      <div class="mini-char-card">🐼<div class="mini-char-name">パンダ</div>
+      </div>
+      <div class="mini-char-card">🦉<div class="mini-char-name">フクロウ</div>
+      </div>
+      <div class="mini-char-card">🦌<div class="mini-char-name">シカ</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 Phases -->
+  <section class="phases-section">
+    <div class="section-head">
+      <div class="section-tag">DIAGNOSIS SYSTEM</div>
+      <h2 class="section-title">5つの層で、本当の自分を解析</h2>
+      <p class="section-sub">「仕事では論理的なのに恋愛では感情的」<br>そんな矛盾を抱えたまま、あなたらしいキャラが完成する。</p>
+    </div>
+    <div class="phases-grid">
+      <div class="phase-card" style="--phase-color: var(--mint)">
+        <div class="phase-card-icon">🌱</div>
+        <div class="phase-card-name" style="color:var(--mint)">CORE</div>
+        <div class="phase-card-desc">生まれ持った気質・内面の素の自分を分析</div>
+      </div>
+      <div class="phase-card" style="--phase-color: var(--blue-pop)">
+        <div class="phase-card-icon">💼</div>
+        <div class="phase-card-name" style="color:var(--blue-pop)">WORK</div>
+        <div class="phase-card-desc">仕事・行動スタイル・思考回路を分析</div>
+      </div>
+      <div class="phase-card" style="--phase-color: var(--pink)">
+        <div class="phase-card-icon">💘</div>
+        <div class="phase-card-name" style="color:var(--pink)">LOVE</div>
+        <div class="phase-card-desc">恋愛パターン・対人距離感を分析</div>
+      </div>
+      <div class="phase-card" style="--phase-color: var(--lavender)">
+        <div class="phase-card-icon">🌑</div>
+        <div class="phase-card-name" style="color:var(--lavender)">SHADOW</div>
+        <div class="phase-card-desc">承認欲求・隠れた本音を暴く</div>
+      </div>
+      <div class="phase-card night-card" style="--phase-color: var(--lavender)">
+        <div class="phase-card-icon">🌙</div>
+        <div class="night-badge">🔞 18+</div>
+        <div class="phase-card-name" style="color: #e0b0ff">NIGHT</div>
+        <div class="phase-card-desc">普段は話さない「夜の顔」まで踏み込む</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Character Groups -->
+  <section class="chars-section">
+    <div class="section-head">
+      <div class="section-tag">20 CHARACTERS</div>
+      <h2 class="section-title">どのコが、あなた？</h2>
+    </div>
+    <div class="chars-groups">
+      <div class="char-group-card">
+        <div class="char-group-title">👑 リーダー系</div>
+        <div class="char-group-list">
+          <span class="char-chip">🦁 ライオン</span>
+          <span class="char-chip">🐘 ゾウ</span>
+          <span class="char-chip">🐺 オオカミ</span>
+          <span class="char-chip">🐯 トラ</span>
+          <span class="char-chip">🦅 ワシ</span>
+        </div>
+      </div>
+      <div class="char-group-card">
+        <div class="char-group-title">🤗 サポート系</div>
+        <div class="char-group-list">
+          <span class="char-chip">🐑 ヒツジ</span>
+          <span class="char-chip">🐰 ウサギ</span>
+          <span class="char-chip">🦦 カピバラ</span>
+          <span class="char-chip">🐧 ペンギン</span>
+          <span class="char-chip">🐼 パンダ</span>
+        </div>
+      </div>
+      <div class="char-group-card">
+        <div class="char-group-title">🔬 知性系</div>
+        <div class="char-group-list">
+          <span class="char-chip">🦉 フクロウ</span>
+          <span class="char-chip">🦊 キツネ</span>
+          <span class="char-chip">🐱 ネコ</span>
+          <span class="char-chip">🦫 ビーバー</span>
+          <span class="char-chip">🐿 リス</span>
+        </div>
+      </div>
+      <div class="char-group-card">
+        <div class="char-group-title">🎨 芸術系</div>
+        <div class="char-group-list">
+          <span class="char-chip">🦎 カメレオン</span>
+          <span class="char-chip">🦌 シカ</span>
+          <span class="char-chip">🐒 サル</span>
+          <span class="char-chip">🐨 コアラ</span>
+          <span class="char-chip">🦝 レッサーパンダ</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="final-cta">
+    <a href="quiz.html" class="hero-cta">
+      ✨ 診断スタート（無料）
+      <span class="cta-arrow">→</span>
+    </a>
+    <p class="final-cta-label">🔒 夜の診断結果は慎重に取り扱われます</p>
+  </section>
+
+  <script src="js/particles.js"></script>
+</body>
+
+</html>
